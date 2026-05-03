@@ -1,0 +1,31 @@
+algorithm: PPO
+environment:
+  name: QuadrupedLocomotion
+  max_episode_steps: 1000
+  domain_randomization: true
+
+ppo:
+  learning_rate: 3.0e-4
+  n_steps: 2048
+  batch_size: 512
+  n_epochs: 10
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  clip_range_vf: 0.2
+  normalize_advantage: true
+  ent_coef: 0.01
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  target_kl: 0.015
+
+network:
+  actor_hidden_dims: [512, 256, 128]
+  critic_hidden_dims: [512, 256, 128]
+  activation: elu
+
+training:
+  total_timesteps: 100000000
+  eval_freq: 50000
+  save_freq: 100000
+  log_interval: 10

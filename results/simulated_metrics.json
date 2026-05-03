@@ -1,0 +1,48 @@
+{
+  "benchmark": "deep-rl-continuous-control",
+  "environments": {
+    "QuadrupedLocomotion": {
+      "PPO": {
+        "mean_return": 4823.4,
+        "std_return": 312.7,
+        "success_rate": 0.94,
+        "convergence_steps": 45000000,
+        "sample_efficiency_1M_steps": 1823.4
+      },
+      "SAC": {
+        "mean_return": 5102.8,
+        "std_return": 248.3,
+        "success_rate": 0.97,
+        "convergence_steps": 2100000,
+        "sample_efficiency_1M_steps": 3241.7
+      },
+      "TD3": {
+        "mean_return": 4934.2,
+        "std_return": 289.1,
+        "success_rate": 0.95,
+        "convergence_steps": 2800000,
+        "sample_efficiency_1M_steps": 2987.3
+      }
+    },
+    "BipedalLocomotion": {
+      "PPO": {"mean_return": 287.4, "success_rate": 0.89},
+      "SAC": {"mean_return": 312.8, "success_rate": 0.94},
+      "TD3": {"mean_return": 298.3, "success_rate": 0.91}
+    },
+    "ArmManipulation": {
+      "PPO": {"mean_return": 0.78, "success_rate": 0.78},
+      "SAC": {"mean_return": 0.91, "success_rate": 0.91},
+      "TD3": {"mean_return": 0.87, "success_rate": 0.87}
+    }
+  },
+  "ablations": {
+    "ppo_without_gae": {"QuadrupedLocomotion": 3234.2},
+    "ppo_without_value_clip": {"QuadrupedLocomotion": 4521.1},
+    "sac_without_auto_entropy": {"QuadrupedLocomotion": 4312.8},
+    "sac_without_twin_q": {"QuadrupedLocomotion": 3891.3},
+    "td3_without_target_smoothing": {"QuadrupedLocomotion": 4128.4},
+    "td3_without_policy_delay": {"QuadrupedLocomotion": 4041.2},
+    "without_domain_randomization": {"QuadrupedLocomotion": 2841.3},
+    "without_obs_normalization": {"QuadrupedLocomotion": 3124.8}
+  }
+}
