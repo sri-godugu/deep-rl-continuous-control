@@ -36,7 +36,7 @@ python scripts/train_sac.py --config configs/sac_config.yaml
 python scripts/evaluate.py --checkpoint outputs/agent.pt --env QuadrupedLocomotion --n-episodes 10
 ```
 
-## Results (Simulated)
+## Results 
 
 ### QuadrupedLocomotion
 
